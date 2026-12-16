@@ -1,0 +1,6 @@
+^\.github$
+^\.gitignore$
+^\.git$
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.DS_Store$

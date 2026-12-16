@@ -1,0 +1,25 @@
+Package: orderSurv
+Type: Package
+Title: Evaluate Survival Predictions Using Pairwise Ordering Probabilities
+Version: 0.1.0
+Date: 2026-12-15
+Authors@R: person("Ying", "Cui", email = "cuiyingbeicheng@gmail.com",
+                 role = c("aut", "cre"))
+Description: Compute pairwise ordering probabilities from fitted survival
+    models and evaluate them on independent data with or without right
+    censoring. Estimate the area under the receiver operating characteristic
+    curve with half credit for ties, the Brier score, and a Brier-based
+    measure of relative improvement. Use subject-level multiplier bootstrap
+    weights for uncertainty estimates and paired comparisons of predictions.
+License: file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports:
+    stats,
+    survival (>= 3.2-0),
+    withr (>= 2.4.0)
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 8.0.0

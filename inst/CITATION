@@ -1,0 +1,10 @@
+bibentry(
+  bibtype = "Unpublished",
+  title = "A New Framework for Assessing Predictive Distributions with Censored Outcome",
+  author = c(person("Ying", "Cui"), person("Emma", "Li"),
+             person("Hajime", "Uno"), person("Lu", "Tian")),
+  year = "2026",
+  note = "Manuscript"
+)
+
+citation(auto = meta)
