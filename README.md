@@ -4,11 +4,11 @@
 
 ## Installation
 
-The package requires R 4.1 or later. To install from GitHub, replace `OWNER` with the account or organization hosting this repository.
+The package requires R 4.1 or later.
 
 ```r
 install.packages("remotes")
-remotes::install_github("OWNER/orderSurv")
+remotes::install_github("cuiyingbeicheng/orderSurv")
 ```
 
 For a local installation, open R in the directory containing the package's `DESCRIPTION` file and run `remotes::install_local(".", upgrade = "never")`.
@@ -34,6 +34,8 @@ round(pair_metrics(scores$weibull, time), 4)
 With no censoring or time limit, changing the common Weibull shape applies a strictly increasing transformation to the pairwise probabilities. The AUROC stays the same. The Brier score can change because it uses the probabilities themselves.
 
 ## Right-censored data
+
+This short example uses two models and a 4,000-day cutoff. To reproduce the three-model analysis in the paper, see [Reproduce the PBC tables](#reproduce-the-pbc-tables).
 
 Fit the event and censoring models on training data. Use the same subject order for all evaluation data, score matrices and outcome vectors. Code an event as 1 and censoring as 0.
 
@@ -96,12 +98,29 @@ Self-comparisons are excluded. Equal observed times give zero in both directions
 - By default, AUROC and Brier intervals use a normal approximation on the logit scale. Pseudo-$R^2$ and paired differences use the original scale. Choose `interval = "percentile"` for empirical bootstrap quantiles. Small or degenerate samples can give unstable or undefined intervals.
 - Score matrices require memory proportional to $n^2$ per model. The AUROC implementation sorts the negative scores once and reuses their order for all bootstrap draws.
 
-## Worked examples
+## Reproduce the PBC tables
 
-The [PBC analysis](inst/examples/pbc.R) fits three Cox models in 158 treated participants and evaluates them in 260 other participants. The [simulation example](inst/examples/simulation.R) generates one validation sample each for the Weibull and discrete-predictor studies. Both scripts use 500 bootstrap draws. They illustrate the analyses without rerunning the full simulation grid.
+After installing the package, run the [PBC analysis](inst/examples/pbc.R) in R.
 
 ```r
 source(system.file("examples", "pbc.R", package = "orderSurv"))
+```
+
+The script fits three Cox models and a reverse Kaplan–Meier censoring curve using 158 treated participants. It evaluates the models using all available follow-up for 260 other participants. The AUROC calculation allows the two ordered pairs to share subjects and gives half credit for tied scores.
+
+The script prints model estimates and paired differences with 95% percentile intervals from 500 subject-level bootstrap draws (seed 20261215). The results are stored in `pbc_results$summary` and `pbc_results$contrasts`. The point estimates rounded to three decimals are shown below.
+
+| Model | AUROC | Brier score | Pseudo-R² |
+| --- | ---: | ---: | ---: |
+| M1 | 0.630 | 0.178 | 0.038 |
+| M2 | 0.834 | 0.129 | 0.303 |
+| M3 | 0.863 | 0.120 | 0.354 |
+
+## Simulation example
+
+The [simulation example](inst/examples/simulation.R) generates one validation sample each for the Weibull and discrete-predictor studies. Each analysis uses 500 bootstrap draws. The script illustrates the designs without rerunning the full simulation grid.
+
+```r
 source(system.file("examples", "simulation.R", package = "orderSurv"))
 ```
 
